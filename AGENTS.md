@@ -102,7 +102,7 @@ The project uses GitHub workflows for releases:
 ## Key Configuration Files
 
 - **`pom.xml`**: Root parent POM defining plugin versions and enforcement rules
-- **`emergent-sortpom-order.xml`**: Custom POM element ordering for sortpom plugin
+- **`sortpom-order.xml`**: Custom POM element ordering for sortpom plugin
 - **`.editorconfig`**: Code formatting standards (indent_size=2 for XML/YAML/JSON)
 - **`.mvn/`**: Maven wrapper configuration
 

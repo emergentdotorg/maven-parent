@@ -13,6 +13,7 @@
       <directory>.</directory>
       <includes>
         <include>LICENSE</include>
+        <include>sortpom-order.xml</include>
         <include>version-rules.xml</include>
       </includes>
     </fileSet>
