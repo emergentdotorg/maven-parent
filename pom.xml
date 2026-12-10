@@ -37,6 +37,7 @@
 
   <modules>
     <module>java-parent</module>
+    <module>mojo-parent</module>
   </modules>
 
   <scm>
@@ -47,6 +48,7 @@
   </scm>
 
   <properties>
+    <assembly.tarLongFileMode>posix</assembly.tarLongFileMode>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <raw.emergentdotorg.url>https://raw.githubusercontent.com/emergentdotorg</raw.emergentdotorg.url>
@@ -77,7 +79,8 @@
     <version.maven-jar-plugin>3.5.1</version.maven-jar-plugin>
     <version.maven-javadoc-plugin>3.12.0</version.maven-javadoc-plugin>
     <version.maven-jxr-plugin>3.6.0</version.maven-jxr-plugin>
-    <version.maven-plugin-tools>3.16.0</version.maven-plugin-tools>
+    <version.maven-plugin-plugin>3.16.0</version.maven-plugin-plugin>
+    <version.maven-plugin-report-plugin>3.16.0</version.maven-plugin-report-plugin>
     <version.maven-pmd-plugin>3.28.0</version.maven-pmd-plugin>
     <version.maven-project-info-reports-plugin>3.6.1</version.maven-project-info-reports-plugin>
     <version.maven-release-plugin>3.3.1</version.maven-release-plugin>
@@ -229,6 +232,19 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-dependency-plugin</artifactId>
           <version>${version.maven-dependency-plugin}</version>
+          <executions>
+            <execution>
+              <id>analyze</id>
+              <goals>
+                <goal>analyze-only</goal>
+              </goals>
+              <configuration>
+                <failOnWarning>true</failOnWarning>
+                <ignoreNonCompile>true</ignoreNonCompile>
+                <outputXML>true</outputXML>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -279,6 +295,19 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-javadoc-plugin</artifactId>
           <version>${version.maven-javadoc-plugin}</version>
+          <configuration>
+            <doclint>none</doclint>
+            <locale>en</locale>
+            <notimestamp>true</notimestamp>
+            <quiet>true</quiet>
+            <show>protected</show>
+            <archive>
+              <manifest>
+                <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+              </manifest>
+            </archive>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -288,12 +317,12 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-plugin</artifactId>
-          <version>${version.maven-plugin-tools}</version>
+          <version>${version.maven-plugin-plugin}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-report-plugin</artifactId>
-          <version>${version.maven-plugin-tools}</version>
+          <version>${version.maven-plugin-report-plugin}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -334,6 +363,14 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
           <version>${version.maven-source-plugin}</version>
+          <executions>
+            <execution>
+              <id>attach-sources</id>
+              <goals>
+                <goal>jar-no-fork</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -374,6 +411,15 @@
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>flatten-maven-plugin</artifactId>
           <version>${version.flatten-maven-plugin}</version>
+          <executions>
+            <execution>
+              <id>flatten</id>
+              <goals>
+                <goal>flatten</goal>
+              </goals>
+              <phase>process-resources</phase>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
@@ -404,6 +450,21 @@
           <groupId>org.jacoco</groupId>
           <artifactId>jacoco-maven-plugin</artifactId>
           <version>${version.jacoco-maven-plugin}</version>
+          <executions>
+            <execution>
+              <id>prepare-agent</id>
+              <goals>
+                <goal>prepare-agent</goal>
+              </goals>
+            </execution>
+            <execution>
+              <id>report</id>
+              <goals>
+                <goal>report</goal>
+              </goals>
+              <phase>prepare-package</phase>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.openrewrite.maven</groupId>
