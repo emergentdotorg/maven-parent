@@ -59,12 +59,57 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-plugin</artifactId>
+          <!--
           <version>${version.maven-plugin-plugin}</version>
+          -->
           <executions>
             <execution>
               <id>helpmojo</id>
               <goals>
                 <goal>helpmojo</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>flatten-maven-plugin</artifactId>
+          <!--
+          <version>${version.flatten-maven-plugin}</version>
+          -->
+          <executions>
+            <execution>
+              <id>flatten</id>
+              <goals>
+                <goal>flatten</goal>
+              </goals>
+              <phase>process-resources</phase>
+              <configuration>
+                <pomElements>
+                  <contributors>expand</contributors>
+                  <developers>expand</developers>
+                  <issueManagement>keep</issueManagement>
+                  <organization>expand</organization>
+                  <scm>keep</scm>
+                </pomElements>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>org.eclipse.sisu</groupId>
+          <artifactId>sisu-maven-plugin</artifactId>
+          <!--
+          <version>${version.sisu-maven-plugin}</version>
+          -->
+          <executions>
+            <execution>
+              <id>index-project</id>
+              <goals>
+                <goal>main-index</goal>
+                <goal>test-index</goal>
               </goals>
             </execution>
           </executions>
@@ -84,7 +129,15 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-plugin-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-source-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.eclipse.sisu</groupId>
+        <artifactId>sisu-maven-plugin</artifactId>
       </plugin>
     </plugins>
   </build>
