@@ -163,9 +163,6 @@
               </flexmark>
             </markdown>
             <pom>
-              <includes>
-                <include>pom.xml</include>
-              </includes>
               <sortPom>
                 <encoding>UTF-8</encoding>
                 <lineSeparator>\n</lineSeparator>
