@@ -16,10 +16,28 @@
   <packaging>pom</packaging>
 
   <name>Emergent.org Mojo Parent</name>
-  <description>The Emergent.org Mojo Parent POM provides standardized Mojo configuration.</description>
+  <description>The Emergent.org Mojo Parent POM for standardized Mojo configuration.</description>
+  <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <requiredMavenVersion>3.9.9</requiredMavenVersion>
+    <compilerLint>all</compilerLint>
+    <javadoc.sourcepath>${project.basedir}/src/main/java</javadoc.sourcepath>
+    <maven.compiler.release>17</maven.compiler.release>
+    <!--
+    <maven.version.rules>${emergent.raw.url}/maven-parent/main/mojo-parent/version-rules.xml</maven.version.rules>
+    -->
+    <requiredMavenVersion>${version.lib.maven}</requiredMavenVersion>
+    <version.lib.commons-codec>1.17.1</version.lib.commons-codec>
+    <version.lib.errorprone>2.42.0</version.lib.errorprone>
+    <version.lib.guava>33.2.1-jre</version.lib.guava>
+    <version.lib.javax-annotation-api>1.3.2</version.lib.javax-annotation-api>
+    <version.lib.javax-inject>1</version.lib.javax-inject>
+    <version.lib.maven>3.9.9</version.lib.maven>
+    <version.lib.nullaway>0.14.3</version.lib.nullaway>
+    <version.lib.plexus-utils>3.5.1</version.lib.plexus-utils>
+    <version.lib.plexus-xml>3.0.1</version.lib.plexus-xml>
+    <version.lib.sisu>0.9.0.M3</version.lib.sisu>
+    <version.lib.slf4j>1.7.36</version.lib.slf4j>
   </properties>
 
   <build>
@@ -28,33 +46,50 @@
 
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
-          <artifactId>maven-enforcer-plugin</artifactId>
-          <executions>
-            <execution>
-              <id>enforce-requireMavenVersion</id>
-              <goals>
-                <goal>enforce</goal>
-              </goals>
-              <configuration>
-                <rules>
-                  <requireMavenVersion>
-                    <version>${requiredMavenVersion}</version>
-                  </requireMavenVersion>
-                </rules>
-              </configuration>
-            </execution>
-            <execution>
-              <id>enforce-requireUpperBoundDeps</id>
-              <goals>
-                <goal>enforce</goal>
-              </goals>
-              <configuration>
-                <rules>
-                  <requireUpperBoundDeps />
-                </rules>
-              </configuration>
-            </execution>
-          </executions>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <configuration>
+            <release>${maven.compiler.release}</release>
+            <annotationProcessorPaths>
+              <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${version.lib.lombok}</version>
+              </path>
+              <path>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_core</artifactId>
+                <version>${version.lib.errorprone}</version>
+              </path>
+              <path>
+                <groupId>com.uber.nullaway</groupId>
+                <artifactId>nullaway</artifactId>
+                <version>${version.lib.nullaway}</version>
+              </path>
+            </annotationProcessorPaths>
+            <compilerArgs>
+              <arg>-Xlint:${compilerLint}</arg>
+              <arg>-XDcompilePolicy=simple</arg>
+              <arg>--should-stop=ifError=FLOW</arg>
+              <arg>-Xplugin:ErrorProne
+                -XepDisableWarningsInGeneratedCode
+                -XepExcludedPaths:.*/generated(-test)?-sources/.*
+                -Xep:AssignmentExpression:OFF
+                -Xep:EffectivelyPrivate:OFF
+                -Xep:EmptyCatch:OFF
+                -Xep:MissingSummary:OFF
+                -Xep:NullAway:ERROR
+                -XepOpt:NullAway:OnlyNullMarked=true
+                -XepOpt:NullAway:TreatGeneratedAsUnannotated=true</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <configuration>
+            <sourcepath>${javadoc.sourcepath}</sourcepath>
+          </configuration>
         </plugin>
 
         <plugin>
@@ -71,6 +106,14 @@
         </plugin>
 
         <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <configuration>
+            <propertiesEncoding>ISO-8859-1</propertiesEncoding>
+          </configuration>
+        </plugin>
+
+        <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>flatten-maven-plugin</artifactId>
           <executions>
@@ -81,6 +124,7 @@
               </goals>
               <phase>process-resources</phase>
               <configuration>
+                <flattenMode>ossrh</flattenMode>
                 <pomElements>
                   <contributors>expand</contributors>
                   <developers>expand</developers>
@@ -88,6 +132,7 @@
                   <organization>expand</organization>
                   <scm>keep</scm>
                 </pomElements>
+                <updatePomFile>true</updatePomFile>
               </configuration>
             </execution>
           </executions>
@@ -128,20 +173,242 @@
         <artifactId>maven-source-plugin</artifactId>
       </plugin>
       <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
         <groupId>org.eclipse.sisu</groupId>
         <artifactId>sisu-maven-plugin</artifactId>
       </plugin>
     </plugins>
-  </build>
 
+  </build>
   <reporting>
     <plugins>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-plugin-report-plugin</artifactId>
         <version>${version.plugin.maven-plugin-report}</version>
       </plugin>
+
     </plugins>
   </reporting>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${version.lib.guava}</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-codec</groupId>
+        <artifactId>commons-codec</artifactId>
+        <version>${version.lib.commons-codec}</version>
+      </dependency>
+      <dependency>
+        <groupId>javax.annotation</groupId>
+        <artifactId>javax.annotation-api</artifactId>
+        <version>${version.lib.javax-annotation-api}</version>
+      </dependency>
+      <dependency>
+        <groupId>javax.inject</groupId>
+        <artifactId>javax.inject</artifactId>
+        <version>${version.lib.javax-inject}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-artifact</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-builder-support</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-compat</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-core</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-model</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-model-builder</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-plugin-api</artifactId>
+        <version>${version.lib.maven}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-utils</artifactId>
+        <version>${version.lib.plexus-utils}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-xml</artifactId>
+        <version>${version.lib.plexus-xml}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.sisu</groupId>
+        <artifactId>org.eclipse.sisu.inject</artifactId>
+        <version>${version.lib.sisu}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.sisu</groupId>
+        <artifactId>org.eclipse.sisu.plexus</artifactId>
+        <version>${version.lib.sisu}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.projectlombok</groupId>
+        <artifactId>lombok</artifactId>
+        <version>${version.lib.lombok}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${version.lib.slf4j}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!--
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>commons-codec</groupId>
+      <artifactId>commons-codec</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.annotation</groupId>
+      <artifactId>javax.annotation-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.inject</groupId>
+      <artifactId>javax.inject</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-artifact</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-builder-support</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-core</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-model</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-model-builder</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-plugin-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-utils</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-xml</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.sisu</groupId>
+      <artifactId>org.eclipse.sisu.inject</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.sisu</groupId>
+      <artifactId>org.eclipse.sisu.plexus</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-compat</artifactId>
+      <scope>test</scope>
+    </dependency>
+    -->
+  </dependencies>
+
+  <profiles>
+
+    <profile>
+      <id>delombok</id>
+      <activation>
+        <property>
+          <name>env.DEPLOY_SERVER</name>
+        </property>
+      </activation>
+      <properties>
+        <javadoc.sourcepath>${project.build.directory}/generated-sources/delombok</javadoc.sourcepath>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok-maven-plugin</artifactId>
+            <configuration>
+              <addOutputDirectory>false</addOutputDirectory>
+              <sourceDirectory>src/main/java</sourceDirectory>
+            </configuration>
+            <executions>
+              <execution>
+                <id>delombok</id>
+                <goals>
+                  <goal>delombok</goal>
+                </goals>
+                <phase>process-sources</phase>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+  </profiles>
 </project>

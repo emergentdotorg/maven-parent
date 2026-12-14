@@ -11,8 +11,9 @@
   <packaging>pom</packaging>
 
   <name>Emergent.org Maven Parent</name>
-  <description>The Emergent.org Parent POM provides a standardized configuration.</description>
+  <description>The Emergent.org Parent POM provides for standardized configuration.</description>
   <url>https://github.com/emergentdotorg</url>
+  <inceptionYear>2025</inceptionYear>
 
   <organization>
     <name>Emergent.org</name>
@@ -52,6 +53,8 @@
     <emergent.raw.url>https://raw.githubusercontent.com/emergentdotorg</emergent.raw.url>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <requiredJavaVersion>17</requiredJavaVersion>
+    <requiredMavenVersion>3.9.9</requiredMavenVersion>
     <version.lib.lombok>1.18.48</version.lib.lombok>
     <version.plugin.build-helper-maven>3.9.0</version.plugin.build-helper-maven>
     <version.plugin.central-publishing-maven>0.12.0</version.plugin.central-publishing-maven>
@@ -98,7 +101,7 @@
     <version.plugin.rewrite-maven>6.46.1</version.plugin.rewrite-maven>
     <version.plugin.sisu-maven>1.1.2</version.plugin.sisu-maven>
     <version.plugin.spotless-maven>3.12.0</version.plugin.spotless-maven>
-    <version.plugin.spotless-maven.gjf>2.0.0</version.plugin.spotless-maven.gjf>
+    <version.plugin.spotless-maven.gjf>1.28.0</version.plugin.spotless-maven.gjf>
     <version.plugin.spotless-maven.prettier>2.0.5</version.plugin.spotless-maven.prettier>
     <version.plugin.taglist-maven>3.3.1</version.plugin.taglist-maven>
     <version.plugin.versions-maven>2.26.0</version.plugin.versions-maven>
@@ -258,11 +261,52 @@
           <artifactId>maven-ear-plugin</artifactId>
           <version>${version.plugin.maven-ear}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-enforcer-plugin</artifactId>
           <version>${version.plugin.maven-enforcer}</version>
+          <executions>
+            <execution>
+              <id>enforce-requireJavaVersion</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireJavaVersion>
+                    <version>${requiredJavaVersion}</version>
+                  </requireJavaVersion>
+                </rules>
+              </configuration>
+            </execution>
+            <execution>
+              <id>enforce-requireMavenVersion</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireMavenVersion>
+                    <version>${requiredMavenVersion}</version>
+                  </requireMavenVersion>
+                </rules>
+              </configuration>
+            </execution>
+            <execution>
+              <id>enforce-requireUpperBoundDeps</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireUpperBoundDeps />
+                </rules>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-failsafe-plugin</artifactId>
@@ -338,11 +382,16 @@
           <artifactId>maven-release-plugin</artifactId>
           <version>${version.plugin.maven-release}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-resources-plugin</artifactId>
           <version>${version.plugin.maven-resources}</version>
+          <configuration>
+            <propertiesEncoding>ISO-8859-1</propertiesEncoding>
+          </configuration>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-scm-plugin</artifactId>
@@ -434,11 +483,30 @@
           <artifactId>license-maven-plugin</artifactId>
           <version>${version.plugin.license-maven}</version>
           <configuration>
-            <licenseName>apache_v2</licenseName>
-            <licenseFile>LICENSE</licenseFile>
             <generateBundle>true</generateBundle>
             <keepBackup>false</keepBackup>
+            <licenseName>apache_v2</licenseName>
+            <licenseMerges>
+              <merge>Apache License, Version 2.0|Apache-2.0</merge>
+              <merge>Apache License, Version 2.0|Apache Public License 2.0</merge>
+              <merge>Apache License, Version 2.0|The Apache License, Version 2.0</merge>
+              <merge>Apache License, Version 2.0|The Apache Software License, Version 2.0</merge>
+              <merge>Eclipse Public License - v2.0|Eclipse Public License v2.0</merge>
+              <merge>Eclipse Public License - v2.0|Eclipse Public License, Version 2.0</merge>
+              <merge>MIT License|MIT</merge>
+              <merge>MIT License|The MIT License</merge>
+              <merge>2-Clause BSD License|New BSD License</merge>
+            </licenseMerges>
           </configuration>
+          <executions>
+            <execution>
+              <id>licensing</id>
+              <goals>
+                <goal>aggregate-download-licenses</goal>
+                <goal>update-project-license</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
 
         <plugin>
@@ -451,11 +519,21 @@
           <artifactId>taglist-maven-plugin</artifactId>
           <version>${version.plugin.taglist-maven}</version>
         </plugin>
+
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>versions-maven-plugin</artifactId>
           <version>${version.plugin.versions-maven}</version>
+          <configuration>
+            <allowPreReleases>false</allowPreReleases>
+            <allowSnapshots>false</allowSnapshots>
+            <dependencyExcludes>
+              <exclude>*:*:*:*:*:provided</exclude>
+            </dependencyExcludes>
+            <generateBackupPoms>false</generateBackupPoms>
+          </configuration>
         </plugin>
+
         <plugin>
           <groupId>org.eclipse.sisu</groupId>
           <artifactId>sisu-maven-plugin</artifactId>
@@ -538,38 +616,17 @@
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-resources-plugin</artifactId>
-        <inherited>false</inherited>
-        <executions>
-          <execution>
-            <id>copy-to-metainf</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <outputDirectory>${project.build.outputDirectory}/META-INF</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${project.basedir}</directory>
-                  <includes>
-                    <include>LICENSE</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
+        <artifactId>maven-enforcer-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
       </plugin>
 
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
-        <inherited>false</inherited>
-        <configuration>
-          <generateBackupPoms>false</generateBackupPoms>
-          <rulesUri>file://${maven.multiModuleProjectDirectory}/version-rules.xml</rulesUri>
-        </configuration>
       </plugin>
 
     </plugins>

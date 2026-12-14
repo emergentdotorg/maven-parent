@@ -15,7 +15,8 @@
   <packaging>pom</packaging>
 
   <name>Emergent.org Java Parent</name>
-  <description>The Emergent.org Java Parent POM provides standardized Java configuration.</description>
+  <description>The Emergent.org Java Parent POM for standardized Java configuration.</description>
+  <inceptionYear>2026</inceptionYear>
 
   <properties>
     <requiredMavenVersion>3.9.9</requiredMavenVersion>
