@@ -4,6 +4,11 @@ name: Maven Release
 # MAVEN_GPG_KEY (ASCII-armored private key) and MAVEN_GPG_PASSPHRASE.
 
 on:
+  pull_request:
+    types:
+      - closed
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       version:
