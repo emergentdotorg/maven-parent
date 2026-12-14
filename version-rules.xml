@@ -5,4 +5,5 @@
   <ignoreVersions>
     <ignoreVersion type="regex">.*-(M|SNAPSHOT|alpha|beta|rc)(-)?\d*</ignoreVersion>
   </ignoreVersions>
+  <rules />
 </ruleset>

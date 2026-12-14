@@ -17,5 +17,4 @@ buildNumber.properties
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 
-.flattened-pom.xml
-.gittle-pom.xml
+*/LICENSE.txt

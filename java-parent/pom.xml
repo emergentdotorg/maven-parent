@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
     <groupId>org.emergent.maven.parent</groupId>
     <artifactId>maven-parent</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>${revision}</version>
   </parent>
 
   <artifactId>java-parent</artifactId>
   <packaging>pom</packaging>
 
   <name>Emergent.org Java Parent</name>
-  <description>The Emergent.org Java Parent POM provides standardized Java configuration.</description>
+  <description>The Emergent.org Java Parent POM for standardized Java configuration.</description>
+  <inceptionYear>2026</inceptionYear>
 
   <properties>
-    <assembly.tarLongFileMode>posix</assembly.tarLongFileMode>
     <requiredMavenVersion>3.9.9</requiredMavenVersion>
   </properties>
 

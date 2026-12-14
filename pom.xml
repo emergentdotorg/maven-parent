@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>org.emergent.maven.parent</groupId>
   <artifactId>maven-parent</artifactId>
-  <version>1.0.1-SNAPSHOT</version>
+  <version>${revision}</version>
   <packaging>pom</packaging>
 
   <name>Emergent.org Maven Parent</name>
-  <description>The Emergent.org Maven Parent POM provides a standardized configuration.</description>
+  <description>The Emergent.org Parent POM provides for standardized configuration.</description>
   <url>https://github.com/emergentdotorg</url>
+  <inceptionYear>2025</inceptionYear>
 
   <organization>
     <name>Emergent.org</name>
@@ -34,286 +38,562 @@
 
   <modules>
     <module>java-parent</module>
+    <module>mojo-parent</module>
   </modules>
 
   <scm>
     <connection>scm:git:https://github.com/emergentdotorg/emergent-parent.git</connection>
     <developerConnection>scm:git:ssh://git@github.com:emergentdotorg/emergent-parent.git</developerConnection>
-    <tag>HEAD</tag>
+    <tag>v${revision}</tag>
     <url>https://github.com/emergentdotorg/emergent-parent/tree/${project.scm.tag}</url>
   </scm>
 
   <properties>
+    <assembly.tarLongFileMode>posix</assembly.tarLongFileMode>
+    <emergent.raw.url>https://raw.githubusercontent.com/emergentdotorg</emergent.raw.url>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <version.build-helper-maven-plugin>3.6.1</version.build-helper-maven-plugin>
-    <version.central-publishing-maven-plugin>0.10.0</version.central-publishing-maven-plugin>
-    <version.duplicate-finder-maven-plugin>2.0.1</version.duplicate-finder-maven-plugin>
-    <version.exec-maven-plugin>3.6.3</version.exec-maven-plugin>
-    <version.flatten-maven-plugin>1.7.3</version.flatten-maven-plugin>
-    <version.jacoco-maven-plugin>0.8.15</version.jacoco-maven-plugin>
-    <version.jib-maven-plugin>3.4.5</version.jib-maven-plugin>
-    <version.license-maven-plugin>2.7.0</version.license-maven-plugin>
-    <version.maven-antrun-plugin>3.2.0</version.maven-antrun-plugin>
-    <version.maven-assembly-plugin>3.8.0</version.maven-assembly-plugin>
-    <version.maven-checkstyle-plugin>3.6.0</version.maven-checkstyle-plugin>
-    <version.maven-clean-plugin>3.5.0</version.maven-clean-plugin>
-    <version.maven-compiler-plugin>3.15.0</version.maven-compiler-plugin>
-    <version.maven-dependency-plugin>3.11.0</version.maven-dependency-plugin>
-    <version.maven-deploy-plugin>3.1.4</version.maven-deploy-plugin>
-    <version.maven-ear-plugin>3.4.0</version.maven-ear-plugin>
-    <version.maven-enforcer-plugin>3.6.3</version.maven-enforcer-plugin>
-    <version.maven-failsafe-plugin>3.5.5</version.maven-failsafe-plugin>
-    <version.maven-gpg-plugin>3.2.8</version.maven-gpg-plugin>
-    <version.maven-help-plugin>3.5.1</version.maven-help-plugin>
-    <version.maven-install-plugin>3.1.4</version.maven-install-plugin>
-    <version.maven-invoker-plugin>3.10.1</version.maven-invoker-plugin>
-    <version.maven-jar-plugin>3.5.0</version.maven-jar-plugin>
-    <version.maven-javadoc-plugin>3.12.0</version.maven-javadoc-plugin>
-    <version.maven-jxr-plugin>3.6.0</version.maven-jxr-plugin>
-    <version.maven-plugin-tools>3.15.2</version.maven-plugin-tools>
-    <version.maven-pmd-plugin>3.28.0</version.maven-pmd-plugin>
-    <version.maven-project-info-reports-plugin>3.6.1</version.maven-project-info-reports-plugin>
-    <version.maven-release-plugin>3.3.1</version.maven-release-plugin>
-    <version.maven-resources-plugin>3.5.0</version.maven-resources-plugin>
-    <version.maven-scm-plugin>2.2.1</version.maven-scm-plugin>
-    <version.maven-scm-publish-plugin>3.3.0</version.maven-scm-publish-plugin>
-    <version.maven-shade-plugin>3.6.2</version.maven-shade-plugin>
-    <version.maven-site-plugin>3.22.0</version.maven-site-plugin>
-    <version.maven-source-plugin>3.4.0</version.maven-source-plugin>
-    <version.maven-surefire-plugin>3.5.5</version.maven-surefire-plugin>
-    <version.maven-surefire-report-plugin>3.5.5</version.maven-surefire-report-plugin>
-    <version.maven-toolchains-plugin>3.2.0</version.maven-toolchains-plugin>
-    <version.maven-war-plugin>3.5.1</version.maven-war-plugin>
-    <version.mrm-maven-plugin>1.7.1</version.mrm-maven-plugin>
-    <version.rewrite-maven-plugin>6.43.0</version.rewrite-maven-plugin>
-    <version.sisu-maven-plugin>1.0.1</version.sisu-maven-plugin>
-    <version.taglist-maven-plugin>3.2.2</version.taglist-maven-plugin>
-    <version.versions-maven-plugin>2.21.0</version.versions-maven-plugin>
+    <requiredJavaVersion>17</requiredJavaVersion>
+    <requiredMavenVersion>3.9.9</requiredMavenVersion>
+    <version.lib.lombok>1.18.48</version.lib.lombok>
+    <version.plugin.build-helper-maven>3.9.0</version.plugin.build-helper-maven>
+    <version.plugin.central-publishing-maven>0.12.0</version.plugin.central-publishing-maven>
+    <version.plugin.duplicate-finder-maven>2.0.1</version.plugin.duplicate-finder-maven>
+    <version.plugin.exec-maven>3.8.0</version.plugin.exec-maven>
+    <version.plugin.flatten-maven>1.10.1</version.plugin.flatten-maven>
+    <version.plugin.jacoco-maven>0.8.16</version.plugin.jacoco-maven>
+    <version.plugin.jib-maven>3.4.5</version.plugin.jib-maven>
+    <version.plugin.license-maven>2.10.1</version.plugin.license-maven>
+    <version.plugin.lombok-maven>1.18.20.0</version.plugin.lombok-maven>
+    <version.plugin.maven-antrun>3.2.0</version.plugin.maven-antrun>
+    <version.plugin.maven-assembly>3.8.0</version.plugin.maven-assembly>
+    <version.plugin.maven-checkstyle>3.6.0</version.plugin.maven-checkstyle>
+    <version.plugin.maven-clean>3.5.0</version.plugin.maven-clean>
+    <version.plugin.maven-compiler>3.16.0</version.plugin.maven-compiler>
+    <version.plugin.maven-dependency>3.11.0</version.plugin.maven-dependency>
+    <version.plugin.maven-deploy>3.2.0</version.plugin.maven-deploy>
+    <version.plugin.maven-ear>3.4.0</version.plugin.maven-ear>
+    <version.plugin.maven-enforcer>3.7.0</version.plugin.maven-enforcer>
+    <version.plugin.maven-failsafe>3.6.1</version.plugin.maven-failsafe>
+    <version.plugin.maven-gpg>3.2.8</version.plugin.maven-gpg>
+    <version.plugin.maven-help>3.6.0</version.plugin.maven-help>
+    <version.plugin.maven-install>3.2.0</version.plugin.maven-install>
+    <version.plugin.maven-invoker>3.10.1</version.plugin.maven-invoker>
+    <version.plugin.maven-jar>3.5.1</version.plugin.maven-jar>
+    <version.plugin.maven-javadoc>3.12.0</version.plugin.maven-javadoc>
+    <version.plugin.maven-jxr>3.6.0</version.plugin.maven-jxr>
+    <version.plugin.maven-plugin>3.16.0</version.plugin.maven-plugin>
+    <version.plugin.maven-plugin-report>3.16.0</version.plugin.maven-plugin-report>
+    <version.plugin.maven-pmd>3.28.0</version.plugin.maven-pmd>
+    <version.plugin.maven-project-info-reports>3.6.1</version.plugin.maven-project-info-reports>
+    <version.plugin.maven-release>3.3.1</version.plugin.maven-release>
+    <version.plugin.maven-resources>3.5.0</version.plugin.maven-resources>
+    <version.plugin.maven-scm>2.2.1</version.plugin.maven-scm>
+    <version.plugin.maven-scm-publish>3.3.0</version.plugin.maven-scm-publish>
+    <version.plugin.maven-shade>3.6.2</version.plugin.maven-shade>
+    <version.plugin.maven-site>3.22.0</version.plugin.maven-site>
+    <version.plugin.maven-source>3.4.0</version.plugin.maven-source>
+    <version.plugin.maven-surefire>3.6.1</version.plugin.maven-surefire>
+    <version.plugin.maven-surefire-report>3.6.1</version.plugin.maven-surefire-report>
+    <version.plugin.maven-toolchains>3.3.0</version.plugin.maven-toolchains>
+    <version.plugin.maven-war>3.5.1</version.plugin.maven-war>
+    <version.plugin.mrm-maven>2.1.1</version.plugin.mrm-maven>
+    <version.plugin.rewrite-maven>6.46.1</version.plugin.rewrite-maven>
+    <version.plugin.sisu-maven>1.1.2</version.plugin.sisu-maven>
+    <version.plugin.spotless-maven>3.12.0</version.plugin.spotless-maven>
+    <version.plugin.spotless-maven.gjf>1.28.0</version.plugin.spotless-maven.gjf>
+    <version.plugin.spotless-maven.prettier>2.0.5</version.plugin.spotless-maven.prettier>
+    <version.plugin.taglist-maven>3.3.1</version.plugin.taglist-maven>
+    <version.plugin.versions-maven>2.26.0</version.plugin.versions-maven>
   </properties>
 
   <build>
     <pluginManagement>
       <plugins>
+
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>${version.plugin.spotless-maven}</version>
+          <configuration>
+            <formats>
+              <format>
+                <includes>
+                  <include>**/*.yaml</include>
+                  <include>**/*.yml</include>
+                </includes>
+                <prettier>
+                  <prettierVersion>${version.plugin.spotless-maven.prettier}</prettierVersion>
+                  <config>
+                    <useTabs>false</useTabs>
+                  </config>
+                </prettier>
+              </format>
+            </formats>
+            <groovy>
+              <includes>
+                <include>src/**/*.groovy</include>
+              </includes>
+              <importOrder />
+              <removeSemicolons />
+            </groovy>
+            <java>
+              <includes>
+                <include>src/main/java/**/*.java</include>
+                <include>src/test/java/**/*.java</include>
+              </includes>
+              <googleJavaFormat>
+                <version>${version.plugin.spotless-maven.gjf}</version>
+              </googleJavaFormat>
+              <importOrder />
+              <removeUnusedImports />
+            </java>
+            <markdown>
+              <includes>
+                <include>**/*.md</include>
+              </includes>
+              <excludes>
+                <exclude>target/**</exclude>
+              </excludes>
+              <flexmark>
+                <emulationProfile>COMMONMARK</emulationProfile>
+                <formatterOptions>
+                  <rightMargin>120</rightMargin>
+                </formatterOptions>
+              </flexmark>
+            </markdown>
+            <pom>
+              <includes>
+                <include>pom.xml</include>
+              </includes>
+              <sortPom>
+                <encoding>UTF-8</encoding>
+                <lineSeparator>\n</lineSeparator>
+                <expandEmptyElements>false</expandEmptyElements>
+                <spaceBeforeCloseEmptyElement>true</spaceBeforeCloseEmptyElement>
+                <keepBlankLines>true</keepBlankLines>
+                <endWithNewline>true</endWithNewline>
+                <nrOfIndentSpace>2</nrOfIndentSpace>
+                <indentBlankLines>false</indentBlankLines>
+                <indentSchemaLocation>false</indentSchemaLocation>
+                <indentAttribute>all</indentAttribute>
+                <sortOrderFile>${emergent.raw.url}/maven-parent/main/sortpom-order.xml</sortOrderFile>
+                <sortDependencies>scope,groupId,artifactId</sortDependencies>
+                <sortDependencyManagement>scope,groupId,artifactId</sortDependencyManagement>
+                <sortDependencyExclusions>groupId,artifactId</sortDependencyExclusions>
+                <sortPlugins>groupId,artifactId</sortPlugins>
+                <sortProperties>true</sortProperties>
+                <sortModules>true</sortModules>
+                <sortExecutions>true</sortExecutions>
+              </sortPom>
+            </pom>
+            <shell>
+              <includes>
+                <include>**/*.sh</include>
+              </includes>
+              <shfmt>
+                <version>*</version>
+              </shfmt>
+            </shell>
+          </configuration>
+          <executions>
+            <execution>
+              <id>check</id>
+              <goals>
+                <goal>check</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-antrun-plugin</artifactId>
-          <version>${version.maven-antrun-plugin}</version>
+          <version>${version.plugin.maven-antrun}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-assembly-plugin</artifactId>
-          <version>${version.maven-assembly-plugin}</version>
+          <version>${version.plugin.maven-assembly}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-checkstyle-plugin</artifactId>
-          <version>${version.maven-checkstyle-plugin}</version>
+          <version>${version.plugin.maven-checkstyle}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-clean-plugin</artifactId>
-          <version>${version.maven-clean-plugin}</version>
+          <version>${version.plugin.maven-clean}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>${version.maven-compiler-plugin}</version>
+          <version>${version.plugin.maven-compiler}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-dependency-plugin</artifactId>
-          <version>${version.maven-dependency-plugin}</version>
+          <version>${version.plugin.maven-dependency}</version>
+          <executions>
+            <execution>
+              <id>analyze</id>
+              <goals>
+                <goal>analyze-only</goal>
+              </goals>
+              <configuration>
+                <failOnWarning>true</failOnWarning>
+                <ignoreNonCompile>true</ignoreNonCompile>
+                <outputXML>true</outputXML>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-deploy-plugin</artifactId>
-          <version>${version.maven-deploy-plugin}</version>
+          <version>${version.plugin.maven-deploy}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-ear-plugin</artifactId>
-          <version>${version.maven-ear-plugin}</version>
+          <version>${version.plugin.maven-ear}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-enforcer-plugin</artifactId>
-          <version>${version.maven-enforcer-plugin}</version>
+          <version>${version.plugin.maven-enforcer}</version>
+          <executions>
+            <execution>
+              <id>enforce-requireJavaVersion</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireJavaVersion>
+                    <version>${requiredJavaVersion}</version>
+                  </requireJavaVersion>
+                </rules>
+              </configuration>
+            </execution>
+            <execution>
+              <id>enforce-requireMavenVersion</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireMavenVersion>
+                    <version>${requiredMavenVersion}</version>
+                  </requireMavenVersion>
+                </rules>
+              </configuration>
+            </execution>
+            <execution>
+              <id>enforce-requireUpperBoundDeps</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireUpperBoundDeps />
+                </rules>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-failsafe-plugin</artifactId>
-          <version>${version.maven-failsafe-plugin}</version>
+          <version>${version.plugin.maven-failsafe}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-gpg-plugin</artifactId>
-          <version>${version.maven-gpg-plugin}</version>
+          <version>${version.plugin.maven-gpg}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-help-plugin</artifactId>
-          <version>${version.maven-help-plugin}</version>
+          <version>${version.plugin.maven-help}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-install-plugin</artifactId>
-          <version>${version.maven-install-plugin}</version>
+          <version>${version.plugin.maven-install}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-invoker-plugin</artifactId>
-          <version>${version.maven-invoker-plugin}</version>
+          <version>${version.plugin.maven-invoker}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jar-plugin</artifactId>
-          <version>${version.maven-jar-plugin}</version>
+          <version>${version.plugin.maven-jar}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-javadoc-plugin</artifactId>
-          <version>${version.maven-javadoc-plugin}</version>
+          <version>${version.plugin.maven-javadoc}</version>
+          <configuration>
+            <doclint>none</doclint>
+            <locale>en</locale>
+            <notimestamp>true</notimestamp>
+            <quiet>true</quiet>
+            <show>protected</show>
+            <archive>
+              <manifest>
+                <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+              </manifest>
+            </archive>
+          </configuration>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jxr-plugin</artifactId>
-          <version>${version.maven-jxr-plugin}</version>
+          <version>${version.plugin.maven-jxr}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-plugin</artifactId>
-          <version>${version.maven-plugin-tools}</version>
+          <version>${version.plugin.maven-plugin}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-report-plugin</artifactId>
-          <version>${version.maven-plugin-tools}</version>
+          <version>${version.plugin.maven-plugin-report}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-pmd-plugin</artifactId>
-          <version>${version.maven-pmd-plugin}</version>
+          <version>${version.plugin.maven-pmd}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-release-plugin</artifactId>
-          <version>${version.maven-release-plugin}</version>
+          <version>${version.plugin.maven-release}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-resources-plugin</artifactId>
-          <version>${version.maven-resources-plugin}</version>
+          <version>${version.plugin.maven-resources}</version>
+          <configuration>
+            <propertiesEncoding>ISO-8859-1</propertiesEncoding>
+          </configuration>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-scm-plugin</artifactId>
-          <version>${version.maven-scm-plugin}</version>
+          <version>${version.plugin.maven-scm}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-scm-publish-plugin</artifactId>
-          <version>${version.maven-scm-publish-plugin}</version>
+          <version>${version.plugin.maven-scm-publish}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-shade-plugin</artifactId>
-          <version>${version.maven-shade-plugin}</version>
+          <version>${version.plugin.maven-shade}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-site-plugin</artifactId>
-          <version>${version.maven-site-plugin}</version>
+          <version>${version.plugin.maven-site}</version>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
-          <version>${version.maven-source-plugin}</version>
+          <version>${version.plugin.maven-source}</version>
+          <executions>
+            <execution>
+              <id>attach-sources</id>
+              <goals>
+                <goal>jar-no-fork</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>${version.maven-surefire-plugin}</version>
+          <version>${version.plugin.maven-surefire}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-report-plugin</artifactId>
-          <version>${version.maven-surefire-report-plugin}</version>
+          <version>${version.plugin.maven-surefire-report}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-toolchains-plugin</artifactId>
-          <version>${version.maven-toolchains-plugin}</version>
+          <version>${version.plugin.maven-toolchains}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-war-plugin</artifactId>
-          <version>${version.maven-war-plugin}</version>
+          <version>${version.plugin.maven-war}</version>
         </plugin>
         <plugin>
           <groupId>org.basepom.maven</groupId>
           <artifactId>duplicate-finder-maven-plugin</artifactId>
-          <version>${version.duplicate-finder-maven-plugin}</version>
+          <version>${version.plugin.duplicate-finder-maven}</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>build-helper-maven-plugin</artifactId>
-          <version>${version.build-helper-maven-plugin}</version>
+          <version>${version.plugin.build-helper-maven}</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
-          <version>${version.exec-maven-plugin}</version>
+          <version>${version.plugin.exec-maven}</version>
         </plugin>
+
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>flatten-maven-plugin</artifactId>
-          <version>${version.flatten-maven-plugin}</version>
+          <version>${version.plugin.flatten-maven}</version>
+          <executions>
+            <execution>
+              <id>flatten</id>
+              <goals>
+                <goal>flatten</goal>
+              </goals>
+              <phase>process-resources</phase>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>license-maven-plugin</artifactId>
-          <version>${version.license-maven-plugin}</version>
+          <version>${version.plugin.license-maven}</version>
+          <configuration>
+            <generateBundle>true</generateBundle>
+            <keepBackup>false</keepBackup>
+            <licenseName>apache_v2</licenseName>
+            <licenseMerges>
+              <merge>Apache License, Version 2.0|Apache-2.0</merge>
+              <merge>Apache License, Version 2.0|Apache Public License 2.0</merge>
+              <merge>Apache License, Version 2.0|The Apache License, Version 2.0</merge>
+              <merge>Apache License, Version 2.0|The Apache Software License, Version 2.0</merge>
+              <merge>Eclipse Public License - v2.0|Eclipse Public License v2.0</merge>
+              <merge>Eclipse Public License - v2.0|Eclipse Public License, Version 2.0</merge>
+              <merge>MIT License|MIT</merge>
+              <merge>MIT License|The MIT License</merge>
+              <merge>2-Clause BSD License|New BSD License</merge>
+            </licenseMerges>
+          </configuration>
+          <executions>
+            <execution>
+              <id>licensing</id>
+              <goals>
+                <goal>aggregate-download-licenses</goal>
+                <goal>update-project-license</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>mrm-maven-plugin</artifactId>
-          <version>${version.mrm-maven-plugin}</version>
+          <version>${version.plugin.mrm-maven}</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>taglist-maven-plugin</artifactId>
-          <version>${version.taglist-maven-plugin}</version>
+          <version>${version.plugin.taglist-maven}</version>
         </plugin>
+
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>versions-maven-plugin</artifactId>
-          <version>${version.versions-maven-plugin}</version>
+          <version>${version.plugin.versions-maven}</version>
+          <configuration>
+            <allowPreReleases>false</allowPreReleases>
+            <allowSnapshots>false</allowSnapshots>
+            <dependencyExcludes>
+              <exclude>*:*:*:*:*:provided</exclude>
+            </dependencyExcludes>
+            <generateBackupPoms>false</generateBackupPoms>
+          </configuration>
         </plugin>
+
         <plugin>
           <groupId>org.eclipse.sisu</groupId>
           <artifactId>sisu-maven-plugin</artifactId>
-          <version>${version.sisu-maven-plugin}</version>
+          <version>${version.plugin.sisu-maven}</version>
         </plugin>
+
         <plugin>
           <groupId>org.jacoco</groupId>
           <artifactId>jacoco-maven-plugin</artifactId>
-          <version>${version.jacoco-maven-plugin}</version>
+          <version>${version.plugin.jacoco-maven}</version>
+          <executions>
+            <execution>
+              <id>prepare-agent</id>
+              <goals>
+                <goal>prepare-agent</goal>
+              </goals>
+            </execution>
+            <execution>
+              <id>report</id>
+              <goals>
+                <goal>report</goal>
+              </goals>
+              <phase>prepare-package</phase>
+            </execution>
+          </executions>
         </plugin>
+
         <plugin>
           <groupId>org.openrewrite.maven</groupId>
           <artifactId>rewrite-maven-plugin</artifactId>
-          <version>${version.rewrite-maven-plugin}</version>
+          <version>${version.plugin.rewrite-maven}</version>
         </plugin>
+
+        <plugin>
+          <groupId>org.projectlombok</groupId>
+          <artifactId>lombok-maven-plugin</artifactId>
+          <version>${version.plugin.lombok-maven}</version>
+          <dependencies>
+            <dependency>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${version.lib.lombok}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+
         <plugin>
           <groupId>org.sonatype.central</groupId>
           <artifactId>central-publishing-maven-plugin</artifactId>
-          <version>${version.central-publishing-maven-plugin}</version>
+          <version>${version.plugin.central-publishing-maven}</version>
         </plugin>
       </plugins>
     </pluginManagement>
-
     <plugins>
+
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+      </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-assembly-plugin</artifactId>
@@ -336,43 +616,24 @@
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-resources-plugin</artifactId>
-        <inherited>false</inherited>
-        <executions>
-          <execution>
-            <id>copy-to-metainf</id>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <phase>process-resources</phase>
-            <configuration>
-              <outputDirectory>${project.build.outputDirectory}/META-INF</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${project.basedir}</directory>
-                  <includes>
-                    <include>LICENSE</include>
-                  </includes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
+        <artifactId>maven-enforcer-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
       </plugin>
 
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
-        <inherited>false</inherited>
-        <configuration>
-          <generateBackupPoms>false</generateBackupPoms>
-          <rulesUri>file://${maven.multiModuleProjectDirectory}/version-rules.xml</rulesUri>
-        </configuration>
       </plugin>
+
     </plugins>
   </build>
 
   <profiles>
+
     <profile>
       <id>deploy</id>
       <activation>
@@ -433,50 +694,5 @@
       </build>
     </profile>
 
-    <profile>
-      <id>flatten</id>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>flatten-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>clean</id>
-                <goals>
-                  <goal>clean</goal>
-                </goals>
-              </execution>
-              <execution>
-                <id>flatten</id>
-                <goals>
-                  <goal>flatten</goal>
-                </goals>
-                <phase>process-resources</phase>
-                <configuration>
-                  <flattenMode>ossrh</flattenMode>
-                  <updatePomFile>true</updatePomFile>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-clean-plugin</artifactId>
-            <configuration>
-              <filesets>
-                <fileset>
-                  <directory>/</directory>
-                  <includes>
-                    <include>.flattened-pom.xml</include>
-                  </includes>
-                  <followSymlinks>false</followSymlinks>
-                </fileset>
-              </filesets>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
   </profiles>
 </project>
