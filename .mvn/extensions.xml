@@ -3,9 +3,9 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/EXTENSIONS/1.0.0
                       https://maven.apache.org/xsd/core-extensions-1.0.0.xsd">
-	<extension>
-		<groupId>lol.wud.gitver</groupId>
-		<artifactId>gitver-maven-extension</artifactId>
-		<version>0.0.8</version>
-	</extension>
+  <extension>
+    <groupId>lol.wud.gitver</groupId>
+    <artifactId>gitver-maven-extension</artifactId>
+    <version>0.0.8</version>
+  </extension>
 </extensions>
