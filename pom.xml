@@ -100,6 +100,7 @@
     <version.plugin.mrm-maven>2.1.1</version.plugin.mrm-maven>
     <version.plugin.rewrite-maven>6.46.1</version.plugin.rewrite-maven>
     <version.plugin.sisu-maven>1.1.2</version.plugin.sisu-maven>
+    <version.plugin.sortpom-maven>4.0.0</version.plugin.sortpom-maven>
     <version.plugin.spotless-maven>3.12.0</version.plugin.spotless-maven>
     <version.plugin.spotless-maven.gjf>1.28.0</version.plugin.spotless-maven.gjf>
     <version.plugin.spotless-maven.prettier>2.0.5</version.plugin.spotless-maven.prettier>
@@ -163,9 +164,6 @@
               </flexmark>
             </markdown>
             <pom>
-              <includes>
-                <include>pom.xml</include>
-              </includes>
               <sortPom>
                 <encoding>UTF-8</encoding>
                 <lineSeparator>\n</lineSeparator>
@@ -204,6 +202,12 @@
               </goals>
             </execution>
           </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>com.github.ekryd.sortpom</groupId>
+          <artifactId>sortpom-maven-plugin</artifactId>
+          <version>${version.plugin.sortpom-maven}</version>
         </plugin>
 
         <plugin>

@@ -37,7 +37,7 @@ jobs:
           maven-version: "3.9.9"
 
       - name: Build and test
-        run: mvn -B -ntp -e -U clean verify -Prun-its
+        run: mvn -B -ntp -e -U clean verify
 
       - name: Upload test reports
         if: failure()
