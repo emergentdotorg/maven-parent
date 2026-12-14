@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project
-    xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>org.emergent.maven.parent</groupId>
@@ -14,12 +11,10 @@
   <description>The Emergent.org Parent POM provides for standardized configuration.</description>
   <url>https://github.com/emergentdotorg</url>
   <inceptionYear>2025</inceptionYear>
-
   <organization>
     <name>Emergent.org</name>
     <url>https://emergent.org/</url>
   </organization>
-
   <licenses>
     <license>
       <name>Apache License, Version 2.0</name>
@@ -74,7 +69,7 @@
     <version.plugin.maven-deploy>3.2.0</version.plugin.maven-deploy>
     <version.plugin.maven-ear>3.4.0</version.plugin.maven-ear>
     <version.plugin.maven-enforcer>3.7.0</version.plugin.maven-enforcer>
-    <version.plugin.maven-failsafe>3.6.1</version.plugin.maven-failsafe>
+    <version.plugin.maven-failsafe>3.7.0</version.plugin.maven-failsafe>
     <version.plugin.maven-gpg>3.2.8</version.plugin.maven-gpg>
     <version.plugin.maven-help>3.6.0</version.plugin.maven-help>
     <version.plugin.maven-install>3.2.0</version.plugin.maven-install>
@@ -93,18 +88,20 @@
     <version.plugin.maven-shade>3.6.2</version.plugin.maven-shade>
     <version.plugin.maven-site>3.22.0</version.plugin.maven-site>
     <version.plugin.maven-source>3.4.0</version.plugin.maven-source>
-    <version.plugin.maven-surefire>3.6.1</version.plugin.maven-surefire>
-    <version.plugin.maven-surefire-report>3.6.1</version.plugin.maven-surefire-report>
+    <version.plugin.maven-surefire>3.7.0</version.plugin.maven-surefire>
+    <version.plugin.maven-surefire-report>3.7.0</version.plugin.maven-surefire-report>
     <version.plugin.maven-toolchains>3.3.0</version.plugin.maven-toolchains>
     <version.plugin.maven-war>3.5.1</version.plugin.maven-war>
     <version.plugin.mrm-maven>2.1.1</version.plugin.mrm-maven>
     <version.plugin.rewrite-maven>6.46.1</version.plugin.rewrite-maven>
     <version.plugin.sisu-maven>1.1.2</version.plugin.sisu-maven>
     <version.plugin.sortpom-maven>4.0.0</version.plugin.sortpom-maven>
-    <version.plugin.spotless-maven>3.12.0</version.plugin.spotless-maven>
-    <version.plugin.spotless-maven.gjf>1.28.0</version.plugin.spotless-maven.gjf>
-    <version.plugin.spotless-maven.prettier>2.0.5</version.plugin.spotless-maven.prettier>
+    <version.plugin.spotless>3.12.0</version.plugin.spotless>
+    <version.plugin.spotless.gjf>1.28.0</version.plugin.spotless.gjf>
+    <version.plugin.spotless.prettier>3.10.3</version.plugin.spotless.prettier>
+    <version.plugin.spotless.prettier.xml>3.4.2</version.plugin.spotless.prettier.xml>
     <version.plugin.taglist-maven>3.3.1</version.plugin.taglist-maven>
+    <version.plugin.tidy-maven>1.5.1</version.plugin.tidy-maven>
     <version.plugin.versions-maven>2.26.0</version.plugin.versions-maven>
   </properties>
 
@@ -115,47 +112,68 @@
         <plugin>
           <groupId>com.diffplug.spotless</groupId>
           <artifactId>spotless-maven-plugin</artifactId>
-          <version>${version.plugin.spotless-maven}</version>
+          <version>${version.plugin.spotless}</version>
           <configuration>
             <formats>
               <format>
+                <excludes>
+                  <exclude>**/.idea/**</exclude>
+                  <exclude>**/target/**</exclude>
+                </excludes>
+                <includes>
+                  <include>**/*.xml</include>
+                </includes>
+                <trimTrailingWhitespace />
+                <endWithNewline />
+              </format>
+              <format>
+                <excludes>
+                  <exclude>**/target/**</exclude>
+                </excludes>
                 <includes>
                   <include>**/*.yaml</include>
                   <include>**/*.yml</include>
                 </includes>
                 <prettier>
-                  <prettierVersion>${version.plugin.spotless-maven.prettier}</prettierVersion>
+                  <prettierVersion>${version.plugin.spotless.prettier}</prettierVersion>
                   <config>
                     <useTabs>false</useTabs>
                   </config>
                 </prettier>
+                <trimTrailingWhitespace />
+                <endWithNewline />
               </format>
             </formats>
             <groovy>
+              <excludes>
+                <exclude>**/target/**</exclude>
+              </excludes>
               <includes>
-                <include>src/**/*.groovy</include>
+                <include>**/*.groovy</include>
               </includes>
               <importOrder />
               <removeSemicolons />
             </groovy>
             <java>
+              <excludes>
+                <exclude>**/target/**</exclude>
+              </excludes>
               <includes>
-                <include>src/main/java/**/*.java</include>
-                <include>src/test/java/**/*.java</include>
+                <include>**/*.java</include>
               </includes>
               <googleJavaFormat>
-                <version>${version.plugin.spotless-maven.gjf}</version>
+                <version>${version.plugin.spotless.gjf}</version>
               </googleJavaFormat>
               <importOrder />
               <removeUnusedImports />
             </java>
             <markdown>
+              <excludes>
+                <exclude>**/target/**</exclude>
+              </excludes>
               <includes>
                 <include>**/*.md</include>
               </includes>
-              <excludes>
-                <exclude>target/**</exclude>
-              </excludes>
               <flexmark>
                 <emulationProfile>COMMONMARK</emulationProfile>
                 <formatterOptions>
@@ -163,29 +181,10 @@
                 </formatterOptions>
               </flexmark>
             </markdown>
-            <pom>
-              <sortPom>
-                <encoding>UTF-8</encoding>
-                <lineSeparator>\n</lineSeparator>
-                <expandEmptyElements>false</expandEmptyElements>
-                <spaceBeforeCloseEmptyElement>true</spaceBeforeCloseEmptyElement>
-                <keepBlankLines>true</keepBlankLines>
-                <endWithNewline>true</endWithNewline>
-                <nrOfIndentSpace>2</nrOfIndentSpace>
-                <indentBlankLines>false</indentBlankLines>
-                <indentSchemaLocation>false</indentSchemaLocation>
-                <indentAttribute>all</indentAttribute>
-                <sortOrderFile>${emergent.raw.url}/maven-parent/main/sortpom-order.xml</sortOrderFile>
-                <sortDependencies>scope,groupId,artifactId</sortDependencies>
-                <sortDependencyManagement>scope,groupId,artifactId</sortDependencyManagement>
-                <sortDependencyExclusions>groupId,artifactId</sortDependencyExclusions>
-                <sortPlugins>groupId,artifactId</sortPlugins>
-                <sortProperties>true</sortProperties>
-                <sortModules>true</sortModules>
-                <sortExecutions>true</sortExecutions>
-              </sortPom>
-            </pom>
             <shell>
+              <excludes>
+                <exclude>**/target/**</exclude>
+              </excludes>
               <includes>
                 <include>**/*.sh</include>
               </includes>
@@ -208,6 +207,21 @@
           <groupId>com.github.ekryd.sortpom</groupId>
           <artifactId>sortpom-maven-plugin</artifactId>
           <version>${version.plugin.sortpom-maven}</version>
+          <configuration>
+            <createBackupFile>false</createBackupFile>
+            <expandEmptyElements>false</expandEmptyElements>
+            <lineSeparator>\n</lineSeparator>
+            <sortDependencies>scope,groupId,artifactId</sortDependencies>
+            <sortDependencyExclusions>groupId,artifactId</sortDependencyExclusions>
+            <sortDependencyManagement>scope,groupId,artifactId</sortDependencyManagement>
+            <sortExecutions>true</sortExecutions>
+            <sortModules>true</sortModules>
+            <sortOrderFile>${emergent.raw.url}/maven-parent/main/sortpom-order.xml</sortOrderFile>
+            <sortPlugins>groupId,artifactId</sortPlugins>
+            <sortProperties>true</sortProperties>
+            <spaceBeforeCloseEmptyElement>true</spaceBeforeCloseEmptyElement>
+            <keepBlankLines>true</keepBlankLines>
+          </configuration>
         </plugin>
 
         <plugin>
@@ -592,10 +606,18 @@
       </plugins>
     </pluginManagement>
     <plugins>
-
       <plugin>
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
+      </plugin>
+
+      <plugin>
+        <groupId>com.github.ekryd.sortpom</groupId>
+        <artifactId>sortpom-maven-plugin</artifactId>
+        <inherited>false</inherited>
+        <configuration>
+          <sortOrderFile>${maven.multiModuleProjectDirectory}/sortpom-order.xml</sortOrderFile>
+        </configuration>
       </plugin>
 
       <plugin>
@@ -632,7 +654,6 @@
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>versions-maven-plugin</artifactId>
       </plugin>
-
     </plugins>
   </build>
 
