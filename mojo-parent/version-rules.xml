@@ -4,6 +4,11 @@
   xsi:schemaLocation="https://www.mojohaus.org/VERSIONS/RULE/3.0.0
                       https://www.mojohaus.org/versions/versions-model/xsd/rule-3.0.0.xsd">
   <rules>
+    <rule groupId="aopalliance" artifactId="aopalliance">
+      <ignoreVersions>
+        <ignoreVersion type="range">(1.0,)</ignoreVersion>
+      </ignoreVersions>
+    </rule>
     <rule groupId="com.google.guava">
       <ignoreVersions>
         <ignoreVersion type="range">(33.2.1-jre,)</ignoreVersion>
@@ -17,6 +22,11 @@
     <rule groupId="org.apache.maven">
       <ignoreVersions>
         <ignoreVersion type="range">(3.9.9,)</ignoreVersion>
+      </ignoreVersions>
+    </rule>
+    <rule groupId="org.apache.maven.wagon">
+      <ignoreVersions>
+        <ignoreVersion type="range">(3.5.3,)</ignoreVersion>
       </ignoreVersions>
     </rule>
     <rule groupId="org.codehaus.plexus" artifactId="plexus-utils">
@@ -40,5 +50,4 @@
       </ignoreVersions>
     </rule>
   </rules>
-
 </ruleset>
