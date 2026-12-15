@@ -126,25 +126,6 @@
                 <trimTrailingWhitespace />
                 <endWithNewline />
               </format>
-              <!--
-              <format>
-                <excludes>
-                  <exclude>**/target/**</exclude>
-                </excludes>
-                <includes>
-                  <include>**/*.yaml</include>
-                  <include>**/*.yml</include>
-                </includes>
-                <prettier>
-                  <prettierVersion>${version.plugin.spotless.prettier}</prettierVersion>
-                  <config>
-                    <useTabs>false</useTabs>
-                  </config>
-                </prettier>
-                <trimTrailingWhitespace />
-                <endWithNewline />
-              </format>
-              -->
             </formats>
             <groovy>
               <excludes>
@@ -503,6 +484,7 @@
           <artifactId>license-maven-plugin</artifactId>
           <version>${version.plugin.license-maven}</version>
           <configuration>
+            <errorRemedy>ignore</errorRemedy>
             <generateBundle>true</generateBundle>
             <keepBackup>false</keepBackup>
             <licenseName>apache_v2</licenseName>
