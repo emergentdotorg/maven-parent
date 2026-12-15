@@ -126,6 +126,7 @@
                 <trimTrailingWhitespace />
                 <endWithNewline />
               </format>
+              <!--
               <format>
                 <excludes>
                   <exclude>**/target/**</exclude>
@@ -143,6 +144,7 @@
                 <trimTrailingWhitespace />
                 <endWithNewline />
               </format>
+              -->
             </formats>
             <groovy>
               <excludes>
